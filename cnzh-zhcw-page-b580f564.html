@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中彩网 · 产品说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6fbf9 0%, #edf5f2 100%);
+      color: #1a2e2b;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      background: linear-gradient(135deg, #dff2ed 0%, #c7e4db 100%);
+      border-radius: 40px 40px 24px 24px;
+      box-shadow: 0 8px 24px rgba(24, 70, 60, 0.08);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0d332e;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto;
+      color: #1f4d45;
+      font-weight: 420;
+    }
+
+    .hero .tagline {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      color: #0b3b34;
+      border: 1px solid #b3d5cc;
+    }
+
+    /* 网格卡片区 */
+    .grid-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 6px 16px rgba(0, 40, 35, 0.04);
+      border: 1px solid #d8ebe6;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(0, 60, 50, 0.07);
+      border-color: #aacfc6;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0b463e;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h3::before {
+      content: "◆";
+      color: #279d86;
+      font-size: 1rem;
+    }
+
+    .card p, .card li {
+      color: #234b44;
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 0.2rem 0 0.2rem 1.2rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: "•";
+      color: #39b39a;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .badge {
+      background: #b7dfd4;
+      color: #083a32;
+      border-radius: 40px;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      vertical-align: middle;
+      margin-left: 0.3rem;
+    }
+
+    /* 使用建议 + 说明 */
+    .advice-block {
+      background: #e7f3ef;
+      border-radius: 32px;
+      padding: 2rem 2rem;
+      margin: 2rem 0 2.5rem;
+      border: 1px solid #c6ddd6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+
+    .advice-item {
+      flex: 1 1 220px;
+    }
+
+    .advice-item strong {
+      display: block;
+      font-size: 1rem;
+      color: #0e423b;
+      margin-bottom: 0.3rem;
+    }
+
+    .advice-item p {
+      font-size: 0.9rem;
+      color: #24554c;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem 2rem;
+      background: #ffffffb3;
+      padding: 1.8rem 2rem;
+      border-radius: 36px;
+      border: 1px solid #cce3dd;
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .faq-item {
+      padding: 0.4rem 0;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #10413b;
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .faq-item .a {
+      font-size: 0.85rem;
+      color: #33665c;
+    }
+
+    /* 链接行 */
+    .link-statement {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      padding: 1.2rem 1rem;
+      border-top: 1px solid #c7dbd5;
+      color: #1a5148;
+      font-size: 0.95rem;
+    }
+
+    .link-statement a {
+      color: #136c5b;
+      text-decoration: none;
+      font-weight: 550;
+      border-bottom: 1.5px solid #96c6bb;
+      transition: border-color 0.15s;
+    }
+
+    .link-statement a:hover {
+      border-bottom-color: #1a7a68;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: #507a71;
+      text-align: center;
+      margin-top: 1.5rem;
+      border-top: 1px solid #d0e3dd;
+      padding-top: 1rem;
+    }
+
+    /* 移动端优化 */
+    @media (max-width: 600px) {
+      body { padding: 1.2rem 0.8rem; }
+      .hero { padding: 2rem 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .card { padding: 1.4rem 1.2rem; }
+      .advice-block { padding: 1.5rem 1.2rem; flex-direction: column; gap: 1.2rem; }
+      .faq-mini { padding: 1.2rem 1.2rem; }
+      .link-statement { font-size: 0.9rem; }
+    }
+
+    @media (max-width: 380px) {
+      .hero h1 { font-size: 1.7rem; }
+      .grid-section { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>中彩网 · 产品摘要</h1>
+    <p>围绕彩票信息整合与数据可视化，提供结构化的开奖结果、历史趋势与玩法说明。面向理性参考场景，不做预测，不引导投注。</p>
+    <div class="tagline">基于公开数据 · 信息聚合平台</div>
+  </section>
+
+  <!-- 网格卡片：亮点 + 场景 -->
+  <div class="grid-section">
+    <div class="card">
+      <h3>核心亮点</h3>
+      <ul>
+        <li>多彩种开奖结果同步，覆盖双色球、大乐透、福彩3D等</li>
+        <li>历史期次走势图与冷热号统计</li>
+        <li>简洁无干扰界面，移动端适配良好</li>
+        <li>数据更新延迟控制在分钟级<span class="badge">稳定</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>典型使用场景</h3>
+      <ul>
+        <li>购彩后核验开奖号码</li>
+        <li>浏览往期号码分布，辅助个人分析</li>
+        <li>了解各彩种玩法规则与奖池变化</li>
+        <li>随手查看开奖日历与停售提醒</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>信息边界</h3>
+      <p>所有数据均来源于官方公开渠道，平台不提供任何形式的购彩通道、合买服务或收益承诺。页面内容仅供个人参考，不构成购买建议。</p>
+    </div>
+  </div>
+
+  <!-- 使用建议 + 可信说明 -->
+  <div class="advice-block">
+    <div class="advice-item">
+      <strong>📌 使用建议</strong>
+      <p>建议将平台作为信息查阅工具，结合自身判断决策。注意核对官方最终开奖公告，数据可能存在极短时间延迟。</p>
+    </div>
+    <div class="advice-item">
+      <strong>🔍 可信说明</strong>
+      <p>中彩网仅做数据聚合与展示，不对号码规律、中奖概率做任何暗示。请理性对待彩票，量力而为。</p>
+    </div>
+    <div class="advice-item">
+      <strong>⚙️ 功能补充</strong>
+      <p>支持按彩种、年份、期号筛选，提供简易遗漏统计。新用户可先浏览“玩法说明”模块。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-mini">
+    <div class="faq-item">
+      <div class="q">数据来源可靠吗？</div>
+      <div class="a">开奖数据取自官方公告，平台进行二次清洗与结构化处理，保留原始校验字段。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">需要注册吗？</div>
+      <div class="a">无需注册，所有数据展示功能免费开放。无用户系统，不收集个人信息。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">页面多久更新？</div>
+      <div class="a">开奖后数分钟内同步，非实时流式推送，建议手动刷新获取最新期次。</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">是否包含预测？</div>
+      <div class="a">不包含。本平台不输出任何号码推荐、杀号或概率计算结论。</div>
+    </div>
+  </div>
+
+  <!-- 链接嵌入句子 -->
+  <div class="link-statement">
+    如需查看完整开奖列表与走势图表，可以直接访问 <a href="https://cnzh-zhcw.com">中彩网</a> 获取最新数据。该站点专注于信息呈现，不附带额外服务。
+  </div>
+
+  <div class="footnote">
+    本页为产品说明页 · 所有内容均符合客观信息展示原则 · 仅供学习参考
+  </div>
+
+</div>
+</body>
+</html>
